@@ -1,1 +1,104 @@
-<h1>Hello World Wide Web!</h1>
+<!DOCTYPE html>
+<html lang="eng-ca">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRUCE YANG - Selected Works</title>
+    <link rel="stylesheet" href="style.css">     
+  </head>
+  
+  <body>
+    <div class="pageC">
+      <header>
+        <div class="logo"> BRUCE YANG </div>
+        <nav> 
+          <ul class="nav-col">
+            <li>
+            <a href="index.html" class="hover"> Front Page</a>
+            </li>
+            <li>
+            <a href="about.html"> About </a>
+            </li>
+            <li>
+            <a href="contect.html"> Contact </a>
+            </li>
+            <li>
+            <a href="slected.html"> Selected Works </a>
+            </li>
+          </ul>
+        </nav>  
+      </header>
+      
+      <main>
+        <div class="slide">
+          <div class="slide-area">
+            <div class="click click-prev" id="clickPrev"></div>
+            <img class="slide-img" id="slideImg" src="images/1.jpg" width="1600" height="1067" alt="Forest Edge">
+            <div class="click click-next" id="clickNext"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+    
+    <footer>
+      <div class="footerC">
+        <div class="slide-control">
+          <button id="prevBtn" type="button">&lt</button> <!--Ai helping---->
+          <span id="slideNum">1/15</span>
+          <button id="nextBtn" type="button">&lt</button> <!--Ai helping---->
+        </div>
+      </div>
+    </footer>
+    
+    <script>
+      let images =[
+        "images/1.jpg",
+        "images/2.jpg",
+        "images/3.jpg",
+        "images/4.jpg",
+        "images/5.jpg",
+        "images/6.jpg",
+        "images/7.jpg",
+        "images/8.jpg",
+        "images/9.jpg",
+        "images/10.jpg",
+        "images/11.jpg",
+        "images/12.jpg",
+        "images/13.jpg",
+        "images/14.jpg",
+        "images/15.jpg"
+      ];
+      let index=0;
+      function showImg () {
+        document.getElementById("slideImg").src = images[index];
+        document.getElementById("slideNum").textContent = (index + 1) + "/" + images.length;
+      }
+      
+      function nextImg () {
+        index = index + 1;
+        if(index >= images.length){
+          index = 0;
+        }
+        showImg();
+      }
+      function prevImg () {
+        index = index - 1;
+        if(index < 0){
+          index = images.length - 1;
+        }
+        showImg();
+      }
+      
+      document.getElementById("nextBtn").onclick = nextImg;
+      document.getElementById("prevBtn").onclick = prevImg;
+      document.getElementById("clickNext").onclick = nextImg;
+      document.getElementById("clickPrev").onclick = prevImg;
+
+      showImg();
+      setInterval(nextImg, 5000); //<!--Ai helping---->
+      
+
+    </script>
+  </body>
+</html>
+
