@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="eng-ca">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRUCE YANG - Selected Works</title>
+    <link rel="stylesheet" href="style.css">     
+  </head>
+  
+  <body>
+    <div class="background">
+      <img id="IMG" src="images/1.jpg" alt="photo">
+    </div>
+    
+    <div class="pageC">
+      <header>
+        <div class="logo"> BRUCE YANG </div>
+        <nav> 
+          <ul class="nav-col">
+            <li>
+            <a href="index.html" class="hover"> Front Page</a>
+            </li>
+            <li>
+            <a href="about.html"> About </a>
+            </li>
+            <li>
+            <a href="contect.html" class="hover"> Contact </a>
+            </li>
+            <li>
+            <a href="slected.html"> Selected Works </a>
+            </li>
+          </ul>
+        </nav>
+      </header>
+      
+      <main class="contact-page">
+        <div class="contact-info">
+          <h1>Get in Touch</h1>
+          <p>For any questions or inquiries, feel free to contact me by email.</p>
+          
+          <p><a class="email" href="mailto:b257yang@uwaterloo.ca">b257yang@uwaterloo.a</a> </p>
+          
+        </div>
+      </main>
+      
+        
+        <script>
+          let IMG =[
+            "images/1.jpg",
+            "images/2.jpg",
+            "images/3.jpg",
+            "images/4.jpg",
+            "images/5.jpg",
+            "images/6.jpg",
+            "images/7.jpg",
+            "images/8.jpg",
+            "images/9.jpg",
+            "images/10.jpg",
+            "images/11.jpg",
+            "images/12.jpg",
+            "images/13.jpg",
+            "images/14.jpg",
+            "images/15.jpg"
+          ];
+          let index = 0;
+          let image = document.getElementById("IMG");
+          
+          function showNext () {
+            index = index + 1;
+            if(index >= IMG.length){
+              index = 0;
+            }
+            image.src = IMG[index];
+          }
+          setInterval(showNext, 5000);
+
+
+        </script>
+    </div>
+  </body>
+</html>
